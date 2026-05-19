@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PageBrine Settings</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body class="app-shell settings-shell">
+    <header class="app-header">
+      <a class="brand-lockup" href="./library.html">
+        <img src="./icons/icon48.png" alt="" width="40" height="40">
+        <h1>PageBrine</h1>
+        <span class="trust-pill">Local-only</span>
+      </a>
+      <p class="privacy-line">Nothing uploaded. Everything stays on your device.</p>
+      <a class="icon-button" href="./settings.html" aria-label="Settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.04.04a2.1 2.1 0 0 1-2.98 2.98l-.04-.04a1.8 1.8 0 0 0-1.98-.36 1.8 1.8 0 0 0-1.1 1.66V21a2.1 2.1 0 0 1-4.2 0v-.06a1.8 1.8 0 0 0-1.1-1.66 1.8 1.8 0 0 0-1.98.36l-.04.04a2.1 2.1 0 1 1-2.98-2.98l.04-.04a1.8 1.8 0 0 0 .36-1.98 1.8 1.8 0 0 0-1.66-1.1H3a2.1 2.1 0 0 1 0-4.2h.06a1.8 1.8 0 0 0 1.66-1.1 1.8 1.8 0 0 0-.36-1.98l-.04-.04A2.1 2.1 0 1 1 7.3 3.28l.04.04a1.8 1.8 0 0 0 1.98.36A1.8 1.8 0 0 0 10.42 2H10.5a2.1 2.1 0 0 1 4.2 0v.06a1.8 1.8 0 0 0 1.1 1.66 1.8 1.8 0 0 0 1.98-.36l.04-.04a2.1 2.1 0 1 1 2.98 2.98l-.04.04a1.8 1.8 0 0 0-.36 1.98 1.8 1.8 0 0 0 1.66 1.1H22a2.1 2.1 0 0 1 0 4.2h-.06A1.8 1.8 0 0 0 19.4 15Z"/></svg></a>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar" aria-label="Archive navigation">
+        <a class="nav-item active" href="./library.html"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 8h4"/><path d="M9 12h6"/></svg></span> Library <b id="settingsLibraryCount">0</b></a>
+        <a class="nav-item" href="./library.html"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="1.8"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></span> All pages <b id="settingsAllCount">0</b></a>
+        <a class="nav-item" href="./library.html"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.8 2.45 4.96 5.47.8-3.96 3.86.93 5.45L12 16.3l-4.89 2.57.93-5.45-3.96-3.86 5.47-.8L12 3.8Z"/></svg></span> Favorites <b id="settingsFavoriteCount">0</b></a>
+        <section>
+          <h2>Domains</h2>
+          <div id="settingsDomainList" class="facet-list"></div>
+        </section>
+        <section>
+          <h2>Tags</h2>
+          <div id="settingsTagList" class="facet-list"></div>
+        </section>
+        <section>
+          <h2>Collections</h2>
+          <div id="settingsCollectionList" class="facet-list"></div>
+        </section>
+      </aside>
+
+      <main class="settings-main">
+        <h1>Settings</h1>
+        <section class="settings-panel settings-folder-card">
+          <span class="panel-icon folder-bubble"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2h9v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-11Z"/><path d="M3.5 7.5V5A1.5 1.5 0 0 1 5 3.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v2.5"/></svg></span>
+          <div>
+            <h2>Archive folder</h2>
+            <p id="privacyStatus">Archive access has not been checked yet.</p>
+          </div>
+          <button id="chooseFolderButton" class="primary-button" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2h9v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-11Z"/><path d="M3.5 7.5V5A1.5 1.5 0 0 1 5 3.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v2.5"/></svg>Choose folder</button>
+        </section>
+        <section class="settings-panel grid">
+          <label>
+            Screenshot mode
+            <select id="screenshotMode">
+              <option value="visible">Visible viewport</option>
+              <option value="full-page-beta">Full page beta</option>
+            </select>
+          </label>
+          <label>
+            Asset capture
+            <select id="assetCapture">
+              <option value="references-only">References only</option>
+              <option value="ask-per-origin">Save loaded images</option>
+            </select>
+          </label>
+          <label>
+            OCR
+            <select id="ocrMode">
+              <option value="off">Off</option>
+              <option value="local-when-available">Local when available</option>
+            </select>
+          </label>
+          <label>
+            Encryption
+            <select id="encryptionMode">
+              <option value="off">Off</option>
+              <option value="local">Local AES-GCM available</option>
+            </select>
+          </label>
+          <label>
+            Session passphrase
+            <input id="sessionPassphrase" type="password" autocomplete="new-password" placeholder="Required only when encryption is on">
+          </label>
+        </section>
+        <section class="settings-panel actions">
+          <button id="savePassphraseButton" class="secondary-button" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13 20 3"/><path d="m15 8 2 2"/><path d="m18 5 2 2"/></svg>Set session passphrase</button>
+          <button id="clearPassphraseButton" class="secondary-button" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14"/><path d="M9 7V5.2c0-.66.54-1.2 1.2-1.2h3.6c.66 0 1.2.54 1.2 1.2V7"/><path d="M8 10v8"/><path d="M12 10v8"/><path d="M16 10v8"/><path d="m6 7 .75 13h10.5L18 7"/></svg>Clear passphrase</button>
+          <button id="rebuildIndexButton" class="secondary-button" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18.5 3v3h-3"/><path d="M21 12a9 9 0 0 1-15.5 6.2"/><path d="M5.5 21v-3h3"/></svg>Rescan & rebuild local index</button>
+          <button id="clearIndexButton" class="secondary-button" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v10c0 1.66 3.13 3 7 3s7-1.34 7-3V5"/><path d="M5 10c0 1.66 3.13 3 7 3s7-1.34 7-3"/></svg>Clear local index cache</button>
+          <a class="secondary-button" href="./library.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2h9v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-11Z"/><path d="M3.5 7.5V5A1.5 1.5 0 0 1 5 3.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v2.5"/></svg>Open archive</a>
+        </section>
+        <section class="settings-panel privacy-panel">
+          <span class="panel-icon shield-bubble"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.7 2.9 8.6 7 10 4.1-1.4 7-5.3 7-10V6l-7-3Z"/><path d="m8.5 12.3 2.2 2.2 4.8-5"/></svg></span>
+          <div>
+            <h2>Privacy commitments</h2>
+            <p>PageBrine is designed to keep your data on your device.</p>
+          </div>
+          <ul class="commitments">
+            <li>No account.</li>
+            <li>No analytics or advertising.</li>
+            <li>No remote APIs or cloud storage.</li>
+            <li>No automatic uploads or sharing.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./settings.ts"></script>
+  </body>
+</html>

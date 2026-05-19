@@ -1,0 +1,41 @@
+{
+  "name": "pagebrine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Private local-first Chrome extension for saving, searching, and comparing webpages.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint": "npm run typecheck",
+    "test": "vitest run",
+    "e2e": "xvfb-run -a playwright test --config=playwright.config.ts",
+    "build": "vite build && node scripts/copy-static.mjs",
+    "package": "npm run build && node scripts/package-extension.mjs",
+    "assets:screenshots": "xvfb-run -a node scripts/generate-store-screenshots.mjs",
+    "assets:promo": "xvfb-run -a node scripts/generate-store-promo-images.mjs",
+    "verify:build": "node scripts/verify-build.mjs",
+    "verify:privacy": "node scripts/verify-privacy.mjs",
+    "verify:assets": "node scripts/verify-assets.mjs",
+    "verify:dependencies": "node scripts/verify-dependencies.mjs",
+    "verify": "npm run lint && npm run test && npm run package && npm run e2e && npm run verify:build && npm run verify:privacy && npm run verify:assets && npm run verify:dependencies"
+  },
+  "keywords": [
+    "chrome-extension",
+    "web-archive",
+    "local-first",
+    "privacy",
+    "research"
+  ],
+  "author": "",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/chrome": "^0.0.268",
+    "@types/node": "^20.14.10",
+    "jsdom": "^24.1.1",
+    "typescript": "^5.5.3",
+    "vite": "^8.0.12",
+    "vitest": "^4.1.6"
+  }
+}

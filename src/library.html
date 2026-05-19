@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PageBrine Archive</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body class="app-shell">
+    <header class="app-header">
+      <a class="brand-lockup" href="./library.html" aria-label="PageBrine archive">
+        <img src="./icons/icon48.png" alt="" width="40" height="40">
+        <h1>PageBrine</h1>
+        <span class="trust-pill">Local-only</span>
+      </a>
+      <p class="privacy-line">Nothing uploaded. Everything stays on your device.</p>
+      <a class="icon-button" href="./settings.html" aria-label="Settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.04.04a2.1 2.1 0 0 1-2.98 2.98l-.04-.04a1.8 1.8 0 0 0-1.98-.36 1.8 1.8 0 0 0-1.1 1.66V21a2.1 2.1 0 0 1-4.2 0v-.06a1.8 1.8 0 0 0-1.1-1.66 1.8 1.8 0 0 0-1.98.36l-.04.04a2.1 2.1 0 1 1-2.98-2.98l.04-.04a1.8 1.8 0 0 0 .36-1.98 1.8 1.8 0 0 0-1.66-1.1H3a2.1 2.1 0 0 1 0-4.2h.06a1.8 1.8 0 0 0 1.66-1.1 1.8 1.8 0 0 0-.36-1.98l-.04-.04A2.1 2.1 0 1 1 7.3 3.28l.04.04a1.8 1.8 0 0 0 1.98.36A1.8 1.8 0 0 0 10.42 2H10.5a2.1 2.1 0 0 1 4.2 0v.06a1.8 1.8 0 0 0 1.1 1.66 1.8 1.8 0 0 0 1.98-.36l.04-.04a2.1 2.1 0 1 1 2.98 2.98l-.04.04a1.8 1.8 0 0 0-.36 1.98 1.8 1.8 0 0 0 1.66 1.1H22a2.1 2.1 0 0 1 0 4.2h-.06A1.8 1.8 0 0 0 19.4 15Z"/></svg></a>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar" aria-label="Archive navigation">
+        <button class="nav-item active" data-nav="library"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 8h4"/><path d="M9 12h6"/></svg></span> Library <b id="sidebarCount">0</b></button>
+        <button class="nav-item" data-nav="all"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="1.8"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></span> All pages <b id="allCount">0</b></button>
+        <button class="nav-item" data-nav="favorites"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.8 2.45 4.96 5.47.8-3.96 3.86.93 5.45L12 16.3l-4.89 2.57.93-5.45-3.96-3.86 5.47-.8L12 3.8Z"/></svg></span> Favorites <b id="favoriteCount">0</b></button>
+        <section>
+          <h2>Domains</h2>
+          <div id="domainList" class="facet-list"></div>
+        </section>
+        <section>
+          <h2>Tags</h2>
+          <div id="tagList" class="facet-list"></div>
+        </section>
+        <section>
+          <h2>Collections</h2>
+          <div id="collectionList" class="facet-list"></div>
+        </section>
+      </aside>
+
+      <main id="viewRoot" class="archive-main" tabindex="-1">
+        <section id="libraryView" class="library-view">
+          <div class="toolbar">
+            <label class="search-box">
+              <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span>
+              <input id="archiveSearch" type="search" placeholder="Search saved pages, URLs, domains, and text...">
+            </label>
+            <div class="toolbar-actions">
+              <button id="importButton" class="secondary-button" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4h14v-4"/></svg>Import ZIP</button>
+              <button id="exportButton" class="secondary-button" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 15v4h14v-4"/></svg>Export ZIP</button>
+              <button id="deleteSelectedButton" class="secondary-button danger-button" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14"/><path d="M9 7V5.2c0-.66.54-1.2 1.2-1.2h3.6c.66 0 1.2.54 1.2 1.2V7"/><path d="M8 10v8"/><path d="M12 10v8"/><path d="M16 10v8"/><path d="m6 7 .75 13h10.5L18 7"/></svg>Delete selected</button>
+              <input id="importInput" type="file" accept=".zip,application/zip,.json,application/json" hidden>
+            </div>
+          </div>
+          <p id="importStatus" class="toolbar-status" aria-live="polite"></p>
+          <div class="filter-row">
+            <select id="domainFilter" aria-label="Domain filter"><option value="">All domains</option></select>
+            <input id="fromDate" type="date" aria-label="From date">
+            <input id="toDate" type="date" aria-label="To date">
+            <button id="saveSearchButton" class="secondary-button" type="button">Save search</button>
+            <select id="sortMode" aria-label="Sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select>
+            <button id="listViewButton" class="icon-button active" type="button" aria-label="List view"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h11"/><path d="M8 12h11"/><path d="M8 18h11"/><path d="M4 6h.01"/><path d="M4 12h.01"/><path d="M4 18h.01"/></svg></button>
+            <button id="gridViewButton" class="icon-button" type="button" aria-label="Grid view"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="5" height="5"/><rect x="14" y="5" width="5" height="5"/><rect x="5" y="14" width="5" height="5"/><rect x="14" y="14" width="5" height="5"/></svg></button>
+          </div>
+          <p id="resultCount" class="result-count">0 results</p>
+          <div id="captureList" class="capture-list"></div>
+        </section>
+
+        <section id="detailView" class="detail-view hidden" aria-live="polite"></section>
+        <section id="compareView" class="compare-view hidden" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <script type="module" src="./library.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PageBrine Side Panel</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body class="sidepanel-shell">
+    <header class="sidepanel-header">
+      <img src="./icons/icon48.png" alt="" width="34" height="34">
+      <div>
+        <h1>PageBrine</h1>
+        <p>Local-only archive</p>
+      </div>
+    </header>
+    <main class="sidepanel-main">
+      <button id="sidepanelSaveButton" class="primary-button full" type="button">Save current page</button>
+      <button id="sidepanelOpenArchive" class="secondary-button full" type="button">Open archive</button>
+      <p id="sidepanelStatus" class="privacy-line">Everything stays on your device.</p>
+      <div id="sidepanelRecent" class="mini-list"></div>
+    </main>
+    <script type="module" src="./sidepanel.ts"></script>
+  </body>
+</html>
